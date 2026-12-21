@@ -18,3 +18,4 @@ updates:
     schedule:
       interval: daily
       time: "06:00"
+      
