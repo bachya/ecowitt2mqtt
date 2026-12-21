@@ -6,6 +6,9 @@ name: Publish to PyPI
     tags:
       - "*"
 
+permissions:
+  contents: read
+
 jobs:
   publish_to_pypi:
     runs-on: ubuntu-latest
