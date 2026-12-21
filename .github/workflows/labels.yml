@@ -10,6 +10,10 @@ name: Sync Labels
 
   workflow_dispatch:
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   labels:
     name: ♻️ Sync labels
