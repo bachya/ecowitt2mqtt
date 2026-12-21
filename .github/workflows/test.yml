@@ -143,17 +143,3 @@ jobs:
         uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-
-  publish_docker_image:
-    name: Publish Docker Images Workflow
-
-    needs: coverage
-
-    permissions:
-      contents: read
-      packages: write
-
-    uses: ./.github/workflows/publish-docker.yml
-    secrets:
-      DOCKER_HUB_USERNAME: ${{ secrets.DOCKER_HUB_USERNAME }}
-      DOCKER_HUB_TOKEN: ${{ secrets.DOCKER_HUB_TOKEN }}
