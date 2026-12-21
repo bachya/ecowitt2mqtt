@@ -149,6 +149,10 @@ jobs:
 
     needs: coverage
 
+    permissions:
+      contents: read
+      packages: write
+
     uses: ./.github/workflows/publish-docker.yml
     secrets:
       DOCKER_HUB_USERNAME: ${{ secrets.DOCKER_HUB_USERNAME }}
