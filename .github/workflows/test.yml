@@ -1,6 +1,9 @@
 ---
 name: Tests and Coverage
 
+permissions:
+  contents: read
+
 "on":
   pull_request:
     branches:
@@ -21,13 +24,13 @@ jobs:
     strategy:
       matrix:
         python-version:
-          - "3.10"
           - "3.11"
           - "3.12"
+          - "3.13"
 
     steps:
       - name: ⤵️ Check out code from GitHub
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 🏗 Set up Python
         id: setup-python
@@ -87,10 +90,10 @@ jobs:
 
     steps:
       - name: ⤵️ Check out code from GitHub
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: ⬇️ Download coverage data
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
 
       - name: 🏗 Set up Python 3.12
         id: setup-python
@@ -137,16 +140,6 @@ jobs:
           poetry run coverage xml -i
 
       - name: 📊 Upload coverage report to codecov.io
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-
-  publish_docker_image:
-    name: Publish Docker Images Workflow
-
-    needs: coverage
-
-    uses: ./.github/workflows/publish-docker.yml
-    secrets:
-      DOCKER_HUB_USERNAME: ${{ secrets.DOCKER_HUB_USERNAME }}
-      DOCKER_HUB_TOKEN: ${{ secrets.DOCKER_HUB_TOKEN }}

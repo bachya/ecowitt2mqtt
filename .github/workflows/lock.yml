@@ -11,6 +11,9 @@ jobs:
   lock:
     name: 🔒 Lock!
     runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
     steps:
       - uses: dessant/lock-threads@v5.0.1
         with:

@@ -10,13 +10,17 @@ name: Sync Labels
 
   workflow_dispatch:
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   labels:
     name: ♻️ Sync labels
     runs-on: ubuntu-latest
     steps:
       - name: ⤵️ Check out code from GitHub
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 🚀 Run Label Syncer
         uses: micnncim/action-label-syncer@v1.3.0
